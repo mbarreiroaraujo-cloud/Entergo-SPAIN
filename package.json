@@ -1,0 +1,97 @@
+{
+  "name": "entrgo-spain-platform",
+  "version": "1.0.0",
+  "description": "ENTRGO España - Plataforma integral de servicios de inmigración",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --coverage",
+    "test:unit": "jest tests/unit --coverage",
+    "test:integration": "jest tests/integration",
+    "test:e2e": "jest tests/e2e",
+    "test:load": "k6 run tests/load/stress-test.js",
+    "test:chaos": "jest tests/chaos",
+    "test:all": "npm run test && npm run test:integration && npm run test:e2e",
+    "simulate": "node tests/simulation/month-simulation.js",
+    "lint": "eslint src tests",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "keywords": [
+    "immigration",
+    "spain",
+    "automation",
+    "n8n",
+    "stripe",
+    "whatsapp",
+    "ai-bot"
+  ],
+  "author": "ENTRGO España",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.11.3",
+    "redis": "^4.6.11",
+    "bull": "^4.12.0",
+    "stripe": "^14.9.0",
+    "twilio": "^4.19.3",
+    "@sendgrid/mail": "^7.7.0",
+    "winston": "^3.11.0",
+    "morgan": "^1.10.0",
+    "compression": "^1.7.4",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5",
+    "socket.io": "^4.6.0",
+    "moment-timezone": "^0.5.43",
+    "uuid": "^9.0.1",
+    "validator": "^13.11.0",
+    "prom-client": "^15.1.0",
+    "ioredis": "^5.3.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "node-cache": "^5.1.2",
+    "crypto": "^1.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.1",
+    "@types/node": "^20.10.5",
+    "nodemon": "^3.0.2",
+    "concurrently": "^8.2.2",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.29.0",
+    "@babel/preset-env": "^7.23.6"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageThreshold": {
+      "global": {
+        "branches": 95,
+        "functions": 95,
+        "lines": 95,
+        "statements": 95
+      }
+    },
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/index.js"
+    ],
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  }
+}
